@@ -1,4 +1,4 @@
-﻿# Binary Search Tree in C / C ile İkili Arama Ağacı
+﻿# Binary Search Tree in C 
 
 
 
