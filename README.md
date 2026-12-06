@@ -1,6 +1,6 @@
 ﻿# Binary Search Tree in C / C ile İkili Arama Ağacı
 
-## 🇬🇧 English
+
 
 ### About
 A Binary Search Tree (BST) implementation written in C while studying Data Structures and Algorithms. A BST keeps its nodes ordered: for every node, all values in the left subtree are smaller and all values in the right subtree are larger. This ordering makes search, insertion and deletion efficient.
