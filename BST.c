@@ -1,18 +1,18 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-struct dugum{
+struct node{
 
     int veri;
-    struct dugum *sol;
-    struct dugum *sag;  
+    struct node *sol;
+    struct node *sag;  
 
 };
 
-struct dugum *AddAgac(int veri){
+struct node *AddAgac(int veri){
 
     
-    struct dugum *new = malloc(sizeof(struct dugum));
+    struct node *new = malloc(sizeof(struct node));
     
     new -> veri = veri;
     new -> sag = NULL;
@@ -23,7 +23,7 @@ struct dugum *AddAgac(int veri){
     return new;
 
 }
-void Preorder(struct dugum *root){
+void Preorder(struct node *root){
 
     if(root == NULL){return;}
 
@@ -34,7 +34,7 @@ void Preorder(struct dugum *root){
 }
 // Bst (Binary Search Tree) Arama:
 
-int BstAramaIter(struct dugum *root,int aranan){
+int BstAramaIter(struct node *root,int aranan){
 
     while(root != NULL){
 
@@ -55,7 +55,7 @@ int BstAramaIter(struct dugum *root,int aranan){
     return 0;
 }
 
-int BstArama(struct dugum *root,int aranan){
+int BstArama(struct node *root,int aranan){
 
     if(root == NULL){return 0;}
 
@@ -75,7 +75,7 @@ int BstArama(struct dugum *root,int aranan){
 
 }
 
-struct dugum *bstMinBul(struct dugum *root){
+struct node *bstMinBul(struct node *root){
 
     while(root != NULL && root -> sol != NULL){
 
@@ -86,11 +86,11 @@ struct dugum *bstMinBul(struct dugum *root){
 
 }
 
-struct dugum *BstEkleme(struct dugum *root, int deger){
+struct node *BstEkleme(struct node *root, int deger){
 
     if(root == NULL){
 
-        struct dugum *new = (struct dugum*)malloc(sizeof(struct dugum));
+        struct node *new = (struct node*)malloc(sizeof(struct node));
 
         new -> veri = deger;
         new -> sol = NULL,
@@ -113,7 +113,7 @@ struct dugum *BstEkleme(struct dugum *root, int deger){
 
 //BST silme işlemi
 
-struct dugum *deleteBst(struct dugum *root,int deger){
+struct node *deleteBst(struct node *root,int deger){
 
     if(root == NULL){return NULL;}
 
@@ -127,7 +127,7 @@ struct dugum *deleteBst(struct dugum *root,int deger){
     }
     else{
 
-        if(root -> sol == NULL && root -> sag == NULL){ // Dugumun cocu yok
+        if(root -> sol == NULL && root -> sag == NULL){ // nodeun cocu yok
 
             free(root);
             return NULL;
@@ -135,19 +135,19 @@ struct dugum *deleteBst(struct dugum *root,int deger){
 
         else if(root -> sol == NULL){ // sadece sol
 
-            struct dugum *t = root->sag;
+            struct node *t = root->sag;
             free(root);
             return t;
         }
         else if(root -> sag == NULL){
 
-            struct dugum *t = root->sol;
+            struct node *t = root->sol;
             free(root);
             return t; 
         }
         else{
 
-            struct dugum *ardil = bstMinBul(root->sag);
+            struct node *ardil = bstMinBul(root->sag);
             root -> veri = ardil->veri;
             root -> sag = deleteBst(root->sag,ardil->veri);
         }
@@ -157,7 +157,7 @@ struct dugum *deleteBst(struct dugum *root,int deger){
 
 int main(void){
 
-    struct dugum *root = AddAgac(50);
+    struct node *root = AddAgac(50);
 
     root -> sol = AddAgac(30);
     root -> sol -> sol = AddAgac(20);
