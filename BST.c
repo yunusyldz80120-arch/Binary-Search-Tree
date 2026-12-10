@@ -4,8 +4,8 @@
 struct node{
 
     int veri;
-    struct node *sol;
-    struct node *sag;  
+    struct node *left;
+    struct node *right;  
 
 };
 
@@ -15,8 +15,8 @@ struct node *AddAgac(int veri){
     struct node *new = malloc(sizeof(struct node));
     
     new -> veri = veri;
-    new -> sag = NULL;
-    new -> sol = NULL;
+    new -> right = NULL;
+    new -> left = NULL;
     
     if(new == NULL){return NULL;}
 
@@ -28,8 +28,8 @@ void Preorder(struct node *root){
     if(root == NULL){return;}
 
     printf("%d - ",root->veri);
-    Preorder(root->sol);
-    Preorder(root->sag);
+    Preorder(root->left);
+    Preorder(root->right);
 
 }
 // Bst (Binary Search Tree) Arama:
@@ -44,11 +44,11 @@ int BstAramaIter(struct node *root,int aranan){
         }
         else if(aranan < root->veri){
 
-            root = root ->sol;
+            root = root ->left;
         }
         else{
 
-            root = root->sag;
+            root = root->right;
         }
     
     }
@@ -65,21 +65,21 @@ int BstArama(struct node *root,int aranan){
     }
     else if(aranan < root->veri){
 
-        return BstArama(root->sol,aranan);
+        return BstArama(root->left,aranan);
 
     }
     else{
 
-        return BstArama(root->sag,aranan);
+        return BstArama(root->right,aranan);
     }
 
 }
 
 struct node *bstMinBul(struct node *root){
 
-    while(root != NULL && root -> sol != NULL){
+    while(root != NULL && root -> left != NULL){
 
-        root = root -> sol;
+        root = root -> left;
     }
 
     return root;
@@ -93,18 +93,18 @@ struct node *BstEkleme(struct node *root, int deger){
         struct node *new = (struct node*)malloc(sizeof(struct node));
 
         new -> veri = deger;
-        new -> sol = NULL,
-        new -> sag = NULL;
+        new -> left = NULL,
+        new -> right = NULL;
 
         return new;
     }
     if(deger < root->veri){
 
-        root -> sol = BstEkleme(root->sol,deger);
+        root -> left = BstEkleme(root->left,deger);
     }
     else if(deger > root->veri){
 
-        root -> sag = BstEkleme(root->sag,deger);
+        root -> right = BstEkleme(root->right,deger);
     }
 
         return root;
@@ -119,37 +119,37 @@ struct node *deleteBst(struct node *root,int deger){
 
     if(deger < root -> veri){
 
-        root -> sol = deleteBst(root->sol,deger);
+        root -> left = deleteBst(root->left,deger);
     }
     else if(deger > root -> veri){
 
-        root -> sag = deleteBst(root->sag,deger);
+        root -> right = deleteBst(root->right,deger);
     }
     else{
 
-        if(root -> sol == NULL && root -> sag == NULL){ // nodeun cocu yok
+        if(root -> left == NULL && root -> right == NULL){ // nodeun cocu yok
 
             free(root);
             return NULL;
         }
 
-        else if(root -> sol == NULL){ // sadece sol
+        else if(root -> left == NULL){ // sadece left
 
-            struct node *t = root->sag;
+            struct node *t = root->right;
             free(root);
             return t;
         }
-        else if(root -> sag == NULL){
+        else if(root -> right == NULL){
 
-            struct node *t = root->sol;
+            struct node *t = root->left;
             free(root);
             return t; 
         }
         else{
 
-            struct node *ardil = bstMinBul(root->sag);
+            struct node *ardil = bstMinBul(root->right);
             root -> veri = ardil->veri;
-            root -> sag = deleteBst(root->sag,ardil->veri);
+            root -> right = deleteBst(root->right,ardil->veri);
         }
     }
     return root;
@@ -159,13 +159,13 @@ int main(void){
 
     struct node *root = AddAgac(50);
 
-    root -> sol = AddAgac(30);
-    root -> sol -> sol = AddAgac(20);
-    root -> sol -> sag = AddAgac(40);
+    root -> left = AddAgac(30);
+    root -> left -> left = AddAgac(20);
+    root -> left -> right = AddAgac(40);
 
-    root -> sag = AddAgac(70);
-    root -> sag -> sag = AddAgac(80);
-    root -> sag -> sol = AddAgac(60);
+    root -> right = AddAgac(70);
+    root -> right -> right = AddAgac(80);
+    root -> right -> left = AddAgac(60);
 
     //Ekleme
 
